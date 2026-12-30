@@ -2,6 +2,10 @@
 
 用微信输入法说话时，让 Mac 上的媒体自动静音。松开语音键，声音平滑回来，视频继续播放。
 
+**[下载 VoiceDuck 2.0.1 安装包（.pkg）](https://github.com/lhl724/VoiceDuck/releases/download/v2.0.1/VoiceDuck-2.0.1-macOS-arm64.pkg)** · [发布说明和 SHA-256 校验值](https://github.com/lhl724/VoiceDuck/releases/tag/v2.0.1)
+
+适用于 Apple 芯片 Mac、macOS 26 或更新版本和微信输入法。安装包无需 Xcode。
+
 VoiceDuck listens for WeType’s microphone **usage state** and smoothly mutes media on macOS. Playback continues without changing the system volume.
 
 | 开始说话 | 语音输入中 | 结束说话 |
@@ -10,9 +14,21 @@ VoiceDuck listens for WeType’s microphone **usage state** and smoothly mutes m
 
 这些时间是音量曲线的长度。实际响应还受输入法释放麦克风的时机和设备缓冲影响。快速连按时，曲线会从当前音量反向过渡。
 
-## 安装
+## 双击安装
 
-需要 Apple 芯片 Mac、macOS 26 或更新版本、微信输入法，以及带 macOS 26 或更新 SDK 的 Xcode 命令行工具。若缺少编译工具，先运行 `xcode-select --install`。
+1. 双击下载的 `.pkg`，跟随安装器完成安装。只为当前用户安装，登录后自动在后台运行，不占用程序坞或菜单栏。
+2. 播放一段有声音的视频。若 macOS 提示「语音静音」访问系统音频，请允许。
+3. 按快捷键或点击微信输入法的语音按钮说一句话。视频应继续播放，声音淡出，输入法释放麦克风后声音恢复。
+
+> 安装包未使用 Apple Developer ID 签名，也未经 Apple 公证。macOS 可能阻止打开。请先核实来源，参阅 [Apple 安全说明](https://support.apple.com/zh-cn/102445)，也可以选择从源码编译。
+
+### 启用、停用或卸载
+
+在访达按 **⇧⌘G**，粘贴 `~/Library/Application Support/VoiceDuck` 并回车。双击「启用语音静音」「停用语音静音」或「卸载语音静音」即可管理。卸载时按提示输入 `y` 并回车确认。
+
+## 从源码安装
+
+自行编译还需要带 macOS 26 或更新 SDK 的 Xcode 命令行工具。若缺少编译工具，先运行 `xcode-select --install`。
 
 ```sh
 git clone https://github.com/lhl724/VoiceDuck.git
@@ -22,9 +38,7 @@ zsh voiceduck.sh install
 
 安装脚本以当前用户身份从源码编译并本地签名，注册登录启动项，无需 sudo。首次播放媒体后，若 macOS 提示「语音静音」访问系统音频，请允许。程序不显示在程序坞或菜单栏。
 
-打开一段有声音的视频，用微信输入法说一句话再结束。用快捷键或点击语音按钮均可。若输入法继续占用麦克风，静音也会持续。
-
-## 管理
+### 命令行管理和构建
 
 在项目目录中执行下面任一命令。
 
@@ -36,6 +50,7 @@ zsh voiceduck.sh install
 | `zsh voiceduck.sh uninstall` | 移除应用和登录项，保留源码 |
 | `zsh voiceduck.sh test` | 测试曲线、路由、空闲超时、登录项生成和编译，不安装 |
 | `zsh build.sh` | 只生成 `build/语音静音.app` |
+| `zsh packaging/build-pkg.sh` | 在 `build/` 生成当前用户安装包并打印 SHA-256，不安装 |
 
 应用位于 `~/Library/Application Support/VoiceDuck/语音静音.app`。为兼容早期版本，登录项沿用 `~/Library/LaunchAgents/local.wetype.douyinmute.plist`。
 

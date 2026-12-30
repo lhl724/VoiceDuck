@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+  <title>VoiceDuck · 语音静音</title>
+  <welcome file="welcome.html" mime-type="text/html"/>
+  <conclusion file="finish.html" mime-type="text/html"/>
+  <options customize="never" require-scripts="false" hostArchitectures="arm64"/>
+  <domains enable_anywhere="false" enable_currentUserHome="true" enable_localSystem="false"/>
+  <volume-check><allowed-os-versions><os-version min="26.0"/></allowed-os-versions></volume-check>
+  <choices-outline><line choice="voiceduck"/></choices-outline>
+  <choice id="voiceduck" title="VoiceDuck" visible="false">
+    <pkg-ref id="local.wetype.douyinmute.pkg"/>
+  </choice>
+  <pkg-ref id="local.wetype.douyinmute.pkg">VoiceDuck-core.pkg</pkg-ref>
+</installer-gui-script>
